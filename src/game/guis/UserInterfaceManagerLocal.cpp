@@ -64,7 +64,9 @@ sdUserInterfaceManagerLocal::sdUserInterfaceManagerLocal
 */
 sdUserInterfaceManagerLocal::sdUserInterfaceManagerLocal( void ) :
 	nextIndex( 1 ),
-	lastNonGameGuiTime( 0 ) {
+	lastNonGameGuiTime( 0 ),
+	layoutScreenWidth( 0 ),
+	layoutScreenHeight( 0 ) {
 }
 
 /*
@@ -354,6 +356,17 @@ sdUserInterfaceManagerLocal::Update
 */
 void sdUserInterfaceManagerLocal::Update( bool outOfSequence ) {
 	int i;
+
+	// text keeps its shape on screen, so a window that changes shape changes its width in GUI
+	// units: without this a label sized to its text stayed too narrow for it (openETQW #456)
+	const int screenWidth = renderSystem->GetScreenWidth();
+	const int screenHeight = renderSystem->GetScreenHeight();
+	if ( screenWidth != layoutScreenWidth || screenHeight != layoutScreenHeight ) {
+		layoutScreenWidth = screenWidth;
+		layoutScreenHeight = screenHeight;
+		InvalidateLayout();
+	}
+
 	idTimer timer;
 	if( g_guiSpeeds.GetBool() ) {
 		timer.Start();
