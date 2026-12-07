@@ -108,6 +108,8 @@ private:
 	sdUIObjectFactory					windowFactory;
 
 	int									lastNonGameGuiTime;
+	int									layoutScreenWidth;		// the screen size the GUIs were laid out for
+	int									layoutScreenHeight;
 
 	idList< reloadGUICallback_t >		reloadCallbacks;
 
