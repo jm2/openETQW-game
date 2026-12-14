@@ -641,6 +641,13 @@ allowReply_t idGameLocal::ServerAllowClient( int numClients, int numBots, const 
 				continue;
 			}
 
+			// a bot kicked for an earlier connect keeps its player until the
+			// next tick removes it, and its slot may already hold the human
+			// that replaced it: kicking slot i would drop that human (openETQW-game #75)
+			if ( !clientConnected[ i ] ) {
+				continue;
+			}
+
 			if ( player->IsType( idBot::Type ) ) {
 				networkSystem->ServerKickClient( i, "", false );
 				break;
